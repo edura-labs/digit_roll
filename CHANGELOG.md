@@ -1,3 +1,9 @@
+## 0.2.0
+
+- `stagger` lets the digits land one after another.
+- `roll` picks the direction, and `onEnd` tells when the digits have landed.
+- The README shows recordings from the iPhone simulator, in light and dark mode.
+
 ## 0.1.0
 
 First release.

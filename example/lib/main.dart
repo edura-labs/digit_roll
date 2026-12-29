@@ -9,7 +9,12 @@ class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(title: 'digit_roll', home: BalancePage());
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'digit_roll',
+        theme: ThemeData(colorSchemeSeed: Colors.indigo),
+        darkTheme: ThemeData(colorSchemeSeed: Colors.indigo, brightness: Brightness.dark),
+        home: const BalancePage(),
+      );
 }
 
 /// Use `NumberFormat.currency` from package:intl in a real app.

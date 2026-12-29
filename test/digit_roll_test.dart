@@ -206,4 +206,43 @@ void main() {
     );
     expect(render(tester).size, const Size(40, 20));
   });
+
+  testWidgets('roll picks the direction', (tester) async {
+    Widget one(String text, RollDirection roll) =>
+        app(DigitRoll(text, style: style, duration: const Duration(seconds: 1), curve: Curves.linear, roll: roll));
+    await tester.pumpWidget(one('3', RollDirection.up));
+    await tester.pumpWidget(one('1', RollDirection.up));
+    await tester.pump(half);
+    expect(digits(tester), {0: 7});
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(one('3', RollDirection.down));
+    await tester.pump(half);
+    expect(digits(tester), {0: -3});
+  });
+
+  testWidgets('stagger starts each digit after the one to its left, and onEnd comes last', (tester) async {
+    var ends = 0;
+    Widget late(String text) => app(
+          DigitRoll(
+            text,
+            style: style,
+            duration: const Duration(seconds: 1),
+            curve: Curves.linear,
+            stagger: half,
+            onEnd: () => ends++,
+          ),
+        );
+    await tester.pumpWidget(late('000'));
+    await tester.pumpWidget(late('444'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(digits(tester), {2: 4, 1: 2, 0: 0});
+    // A change halfway carries on from there, and the first roll never ends.
+    await tester.pumpWidget(late('555'));
+    expect(digits(tester), {2: 4, 1: 2, 0: 0});
+    await tester.pump(const Duration(milliseconds: 1900));
+    expect(ends, 0);
+    await tester.pumpAndSettle();
+    expect(ends, 1);
+    expect(digits(tester), {2: 5, 1: 5, 0: 5});
+  });
 }

@@ -2,7 +2,7 @@ name: digit_roll
 description: >-
   Text whose digits roll to their new value, for balances and prices. Takes any formatted text, reads well to screen
   readers and respects reduced motion.
-version: 0.1.0
+version: 0.2.0
 homepage: https://github.com/edura-labs/digit_roll
 repository: https://github.com/edura-labs/digit_roll
 issue_tracker: https://github.com/edura-labs/digit_roll/issues
@@ -11,6 +11,12 @@ topics:
   - text
   - counter
   - ui
+
+screenshots:
+  - description: A balance rolls up when money comes in and down when it is spent.
+    path: doc/roll_light.webp
+  - description: A price rolls to its new value from left to right, in green or red.
+    path: doc/stagger_light.webp
 
 environment:
   sdk: ^3.6.0

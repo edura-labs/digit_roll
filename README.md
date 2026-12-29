@@ -5,6 +5,11 @@ Text whose digits roll to their new value, for balances and prices. One widget, 
 [![CI](https://github.com/edura-labs/digit_roll/actions/workflows/ci.yml/badge.svg)](https://github.com/edura-labs/digit_roll/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](https://github.com/edura-labs/digit_roll/blob/main/LICENSE)
 
+| Up and down | One digit after another |
+| --- | --- |
+| <img alt="A balance rolls up when money comes in and down when it is spent" width="240" src="https://raw.githubusercontent.com/edura-labs/digit_roll/main/doc/roll_light.webp"> | <img alt="A price rolls to its new value from left to right, in green or red" width="240" src="https://raw.githubusercontent.com/edura-labs/digit_roll/main/doc/stagger_light.webp"> |
+| <img alt="A balance rolls up when money comes in and down when it is spent, in dark mode" width="240" src="https://raw.githubusercontent.com/edura-labs/digit_roll/main/doc/roll_dark.webp"> | <img alt="A price rolls to its new value from left to right, in green or red, in dark mode" width="240" src="https://raw.githubusercontent.com/edura-labs/digit_roll/main/doc/stagger_dark.webp"> |
+
 ```dart
 DigitRoll('₦ 248,500.00', style: Theme.of(context).textTheme.headlineMedium)
 ```
@@ -24,7 +29,15 @@ Build it with new text, and it rolls there: up when the number grows, down when 
 
 ## Use
 
-`duration` and `curve` change how it rolls. `semanticsLabel` is what a screen reader says instead of the text.
+| Option | Default | What it does |
+| --- | --- | --- |
+| `style` | `DefaultTextStyle` | The text style, merged as for `Text` |
+| `duration` | 600 ms | How long each digit rolls |
+| `curve` | `easeOutCubic` | How it speeds up and slows down |
+| `stagger` | zero | How much later each digit starts than the one to its left |
+| `roll` | `RollDirection.auto` | Up when the number grows and down when it shrinks. Or always `up`, or `down` |
+| `onEnd` | none | Called when the digits have landed |
+| `semanticsLabel` | the text | What a screen reader says |
 
 Text styles and colours come from `DefaultTextStyle`, as for `Text`. A colour can change during a roll, such as to
 green while a price rises:

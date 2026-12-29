@@ -1,0 +1,34 @@
+name: digit_roll
+description: >-
+  Text whose digits roll to their new value, for balances and prices. Takes any formatted text, reads well to screen
+  readers and respects reduced motion.
+version: 0.1.0
+homepage: https://github.com/edura-labs/digit_roll
+repository: https://github.com/edura-labs/digit_roll
+issue_tracker: https://github.com/edura-labs/digit_roll/issues
+topics:
+  - animation
+  - text
+  - counter
+  - ui
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ">=5.0.0 <7.0.0"
+  flutter_test:
+    sdk: flutter
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
